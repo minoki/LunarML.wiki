@@ -1,0 +1,45 @@
+# structure General
+
+[The General structure](https://smlfamily.github.io/Basis/general.html)
+
+## `unit`
+
+The type `unit` should be an alias for `{}`, not an opaque type.
+
+# signature REAL
+
+[The REAL signature](https://smlfamily.github.io/Basis/real.html)
+
+## `realRound`
+
+The document does not explicitly say what `realRound` should do in the case of a tie.
+LunarML breaks tie by choosing the nearest even integer (like `round` does).
+
+## `fmt (SCI _)`
+
+The negative sign on the exponent part should be allowed:
+
+```
+[~]?[0-9].[0-9]+?E[~]?[0-9]+
+                  ^^^^
+```
+
+# signature CHAR
+
+## `toString`
+
+`toString` does not say what to do if the character code cannot be expressed by four hexadecimal digits (i.e. `ord x >= 0x10000`).
+LunarML plans use `\U<eight hex digits>` format.
+
+## `scan` / `fromString`
+
+Should accept `\U<eight hex digits>`.
+
+## `toCString`
+
+`toString` does not say what to do if the character code cannot be expressed by three octal digits (i.e. `ord x >= 512`).
+LunarML plans to use `\u<four hex digits>` or `\U<eight hex digits>` format.
+
+## `fromCString`
+
+Should accept `\u<four hex digits>` and `\U<eight hex digits>` if the value satisfies the condition `(x >= 0xA0 andalso not (x >= 0xD800 andalso x <= 0xDFFF)) orelse x = 0x24 orelse x = 0x40 orelse x = 0x60` (see C's spec).
