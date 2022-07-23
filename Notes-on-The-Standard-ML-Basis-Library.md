@@ -26,6 +26,8 @@ The negative sign on the exponent part should be allowed:
 
 # signature CHAR
 
+[The CHAR signature](https://smlfamily.github.io/Basis/char.html)
+
 ## `toString`
 
 `toString` does not say what to do if the character code cannot be expressed by four hexadecimal digits (i.e. `ord x >= 0x10000`).
@@ -43,3 +45,23 @@ LunarML plans to use `\u<four hex digits>` or `\U<eight hex digits>` format.
 ## `fromCString`
 
 Should accept `\u<four hex digits>` and `\U<eight hex digits>` if the value satisfies the condition `(x >= 0xA0 andalso not (x >= 0xD800 andalso x <= 0xDFFF)) orelse x = 0x24 orelse x = 0x40 orelse x = 0x60` (see C's spec).
+
+# signature STRING
+
+[The STRING signature](https://smlfamily.github.io/Basis/string.html)
+
+## `scan`
+
+The type of `scan` should be
+
+```sml
+val scan : (Char.char, 'a) StringCvt.reader -> (string, 'a) StringCvt.reader
+         (* ^^^^^^^^^ *)
+```
+
+rather than
+
+```sml
+val scan : (char, 'a) StringCvt.reader -> (string, 'a) StringCvt.reader
+         (* ^^^^ *)
+```
