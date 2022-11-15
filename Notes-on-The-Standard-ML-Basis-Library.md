@@ -20,6 +20,10 @@ min (0.0, ~0.0) = min (~0.0, 0.0) = ~0.0
 max (0.0, ~0.0) = max (~0.0, 0.0) = 0.0
 ```
 
+## `toManExp`
+
+The condition on `man` should be "1.0 \<= |*man*| \* *radix* \< *radix*".
+
 ## `realRound`
 
 The document does not explicitly say what `realRound` should do in the case of a tie.
