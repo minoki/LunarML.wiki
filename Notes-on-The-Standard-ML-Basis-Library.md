@@ -10,6 +10,16 @@ The type `unit` should be an alias for `{}`, not an opaque type.
 
 [The REAL signature](https://smlfamily.github.io/Basis/real.html)
 
+## `min` / `max`
+
+The document does not specify the handling of the signed zeroes.
+LunarML tries to honor the sign of zero. i.e.
+
+```
+min (0.0, ~0.0) = min (~0.0, 0.0) = ~0.0
+max (0.0, ~0.0) = max (~0.0, 0.0) = 0.0
+```
+
 ## `realRound`
 
 The document does not explicitly say what `realRound` should do in the case of a tie.
