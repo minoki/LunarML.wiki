@@ -15,6 +15,23 @@ The type `unit` should be an alias for `{}`, not an opaque type.
 The document does not explicitly say what `realRound` should do in the case of a tie.
 LunarML breaks tie by choosing the nearest even integer (like `round` does).
 
+## `fromInt` / `fromLargeInt`
+
+The document says
+
+> If the absolute value of *i* is larger than `maxFinite`, then the appropriate infinity is returned.
+
+but it should be something like "If the absolute value of *i* is equal to or larger than `maxFinite` + 0.5 ulp (in the case of the current rounding mode is `TO_NEAREST`), then ...".
+
+I mean, the program
+
+```sml
+val maxFinite = IntInf.<< (0x1fffffffffffff, 0w1023 - 0w52);
+print (Real.fmt (StringCvt.SCI (SOME 17)) (Real.fromLargeInt (maxFinite + 1)) ^ "\n");
+```
+
+should print a finite value.
+
 ## `fmt (SCI _)`
 
 The negative sign on the exponent part should be allowed:
