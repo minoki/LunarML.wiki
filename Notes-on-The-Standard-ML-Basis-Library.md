@@ -96,3 +96,25 @@ rather than
 val scan : (char, 'a) StringCvt.reader -> (string, 'a) StringCvt.reader
          (* ^^^^ *)
 ```
+
+# structure Text / structure WideText
+
+[The TEXT signature](https://smlfamily.github.io/Basis/text.html)
+
+The type realisations
+
+```
+structure Text :> TEXT
+  ...
+  where type CharVector.vector = CharVector.vector
+  ...
+```
+
+```
+structure WideText :> TEXT
+  ...
+  where type CharVector.vector = WideCharVector.vector
+  ...
+```
+
+are redundant because `CharVector.vector = String.string`.
