@@ -61,6 +61,8 @@ The negative sign on the exponent part should be allowed:
 
 ## `toString`
 
+The documentation does not say if the hexadecimal characters in `\uxxxx` should be uppercase or lowercase. LunarML chooses uppercase.
+
 `toString` does not say what to do if the character code cannot be expressed by four hexadecimal digits (i.e. `ord x >= 0x10000`).
 LunarML plans use `\U<eight hex digits>` format.
 
