@@ -120,3 +120,7 @@ structure WideText :> TEXT
 ```
 
 are redundant because `CharVector.vector = String.string`.
+
+# structure WideTextIO
+
+It is not clear how `WideTextIO` is different than `TextIO`.
