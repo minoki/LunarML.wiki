@@ -8,3 +8,4 @@
 * Build docs with GitHub Actions
 * Make a new release with GitHub
     * Attach `lunarml-X.Y.Z.tar.gz`, `lunarml-X.Y.Z.zip`, and `lunarml-docs-vX.Y.Z.zip`
+* Announce the release: Reddit? Zulip?
