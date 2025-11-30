@@ -121,6 +121,13 @@ structure WideText :> TEXT
 
 are redundant because `CharVector.vector = String.string`.
 
+`Substring.substring` should be the same type as `CharVectorSlice.slice` and `CharArraySlice.vector_slice`:
+
+```
+  sharing type Substring.substring = CharVectorSlice.slice
+                                   = CharArraySlice.vector_slice
+```
+
 # structure WideTextIO
 
 It is not clear how `WideTextIO` is different than `TextIO`.
